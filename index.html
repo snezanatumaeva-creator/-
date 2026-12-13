@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Зимний мир</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div id="winterLoader" aria-hidden="true"><span>❄</span><p>Зимний мир</p></div>
+
+    <canvas id="snow"></canvas>
+
+    <main class="world" id="world">
+
+        <header class="header">
+            <button class="round-btn" onclick="goHome()">❄</button>
+        </header>
+
+        <section class="home" id="home">
+
+            <div class="welcome">
+                <h1>Зимний мир</h1>
+                <p>Уютное пространство<br>
+                   для зимних чудес ♡</p>
+            </div>
+
+            <div class="countdown">
+                <p>До Нового года:</p>
+
+                <div class="timer">
+                    <div>
+                        <span id="days">00</span>
+                        <small>дней</small>
+                    </div>
+                    <div>
+                        <span id="hours">00</span>
+                        <small>часов</small>
+                    </div>
+                    <div>
+                        <span id="minutes">00</span>
+                        <small>минут</small>
+                    </div>
+                    <div>
+                        <span id="seconds">00</span>
+                        <small>секунд</small>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="locations">
+
+                <button class="sign workshop"
+                        onclick="openLocation('workshop')">
+                    <span>♔</span>
+                    Зимняя мастерская
+                    <b>›</b>
+                </button>
+
+                <button class="sign square"
+                        onclick="openLocation('square')">
+                    <span>☆</span>
+                    Площадь
+                    <b>›</b>
+                </button>
+
+                <button class="sign house"
+                        onclick="openLocation('house')">
+                    <span>⌂</span>
+                    Домик
+                    <b>›</b>
+                </button>
+
+                <button class="sign forest"
+                        onclick="openLocation('forest')">
+                    <span>♧</span>
+                    Лесная поляна
+                    <b>›</b>
+                </button>
+
+            </nav>
+            <button class="share-world" onclick="shareWorld()">♡ Поделиться зимним миром</button>
+            <p id="shareStatus" role="status"></p>
+        </section>
+
+        <section class="location-page" id="locationPage" hidden>
+
+            <button class="round-btn back"
+                    onclick="goHome()">←</button>
+
+            <h2 id="locationTitle"></h2>
+
+            <div class="workshop-box" id="workshopBox" hidden>
+                <h3>Создай свою открытку 🎁</h3>
+
+    <div id="postcard" class="postcard">
+        <div class="card-decoration">❄ ✧ ❄</div>
+        <h2>С Новым годом!</h2>
+        <p id="cardText">Пусть сбываются мечты!</p>
+        <div class="card-decoration">🎄</div>
+    </div>
+                <textarea id="cardInput"
+        placeholder="Напиши поздравление..."
+        oninput="updateCard()"></textarea>
+
+    <div class="card-colors">
+        <button onclick="changeCard('#17365d')">💙</button>
+        <button onclick="changeCard('#742b39')">❤️</button>
+        <button onclick="changeCard('#245444')">💚</button>
+        <button onclick="changeCard('#654575')">💜</button>
+    </div>
+
+    <button class="wish-btn" onclick="downloadCard()">
+        Скачать открытку ↓
+    </button>
+
+</div>
+
+            <div class="wish-box" id="wishBox" hidden>
+                <h3>✨ Загадай желание</h3>
+
+    <p>В новогоднюю ночь случаются чудеса...</p>
+
+    <textarea id="wishInput"
+        placeholder="Напиши своё желание..."></textarea>
+
+    <button class="wish-btn" onclick="sendWish()">
+        Загадать желание ♡
+    </button>
+
+    <p id="wishMessage"></p>
+    <button id="forgetWish" class="forget-wish" onclick="forgetWish()" hidden>Удалить сохранённое желание</button>
+</div>
+<div class="cozy-box" id="cozyBox" hidden>
+    <h3>Тепло зимнего вечера</h3>
+
+    <p>Устройся поудобнее и насладись
+       атмосферой праздника...</p>
+
+    <div class="music-icon">♫</div>
+
+    <div class="winter-player">
+        <p id="trackTitle" aria-live="polite">Зимняя мелодия</p>
+        <div class="music-controls">
+            <button onclick="switchTrack(-1)" aria-label="Предыдущая песня">⏮</button>
+            <button id="playMusic" onclick="toggleMusic()" aria-label="Воспроизведение">▶</button>
+            <button onclick="switchTrack(1)" aria-label="Следующая песня">⏭</button>
+        </div>
+        <label for="musicVolume">Громкость</label>
+        <input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.4">
+        <p id="musicStatus" aria-live="polite"></p>
+        <audio id="winterMusic" preload="none"></audio>
+    </div>
+    <p>Музыка зимних чудес ♡</p>
+</div>
+<div id="forestBox" class="forest-box" hidden>
+    <div class="forest-info">
+        <h3>Найди новогодние подарки!</h3>
+        <p>Отыщи семь подарков на лесной поляне.</p>
+        <p id="giftCount" aria-live="polite">Найдено: 0 из 7</p>
+        <p id="giftWin" aria-live="polite" hidden>✨ Ура! Все подарки найдены! С Новым годом!</p>
+        <button id="giftRestart" class="wish-btn" onclick="resetGifts()" hidden>Играть снова</button>
+    </div>
+    <div id="giftField" class="gift-field"></div>
+    <div id="giftConfetti" class="gift-confetti" aria-hidden="true"></div>
+</div>
+        </section>
+
+    </main>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
